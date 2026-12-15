@@ -34,7 +34,7 @@ Route::view('/signup', 'signup');
 
 Route::post('/signup', function (Request $r) {
     $data = $r->validate(['vards' => 'required|max:50', 'uzvards' => 'nullable|max:50', 'epasts' => 'required|email|max:100|unique:users,epasts', 'parole' => 'required|max:100']);
-    $biedrs = Biedrs::create($data + ['loma' => 'biedrs', 'parole' => Hash::make($data['parole'])]);
+    $biedrs = Biedrs::create(array_merge($data, ['loma' => 'biedrs', 'parole' => Hash::make($data['parole'])]));
     session(['biedra_id' => $biedrs->id]);
     return redirect('/');
 });
