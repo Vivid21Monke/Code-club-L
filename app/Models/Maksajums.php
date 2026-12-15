@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Maksajums extends Model
 {
-    protected $table = 'maksajumi';
+    public $timestamps = false;
+    protected $table = 'payments';
     protected $fillable = ['biedra_id', 'summa', 'datums', 'statuss'];
 }

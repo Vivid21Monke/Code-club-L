@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Biedrs extends Model
 {
-    protected $table = 'biedri';
+    public $timestamps = false;
+    protected $table = 'users';
     protected $fillable = ['vards', 'uzvards', 'epasts', 'parole', 'loma'];
 }

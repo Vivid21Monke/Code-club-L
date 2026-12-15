@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pasakums extends Model
 {
-    protected $table = 'pasakumi';
+    public $timestamps = false;
+    protected $table = 'events';
     protected $fillable = ['nosaukums', 'datums', 'vietu_skaits'];
 }

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class DalibasPlans extends Model
 {
-    protected $table = 'dalibas_plani';
+    public $timestamps = false;
+    protected $table = 'subscription-plans';
     protected $fillable = ['nosaukums', 'cena'];
 }
