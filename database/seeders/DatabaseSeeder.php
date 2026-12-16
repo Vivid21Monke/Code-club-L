@@ -16,6 +16,6 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
          DalibasPlans::firstOrCreate(['nosaukums' => 'Bezmaksas'], ['cena' => 0]);
-         DalibasPlans::firstOrCreate(['nosaukums' => 'Premium'], ['cena' => 10]);
+         DalibasPlans::firstOrCreate(['nosaukums' => 'Premium'], ['cena' => 9.99]);
     }
 }

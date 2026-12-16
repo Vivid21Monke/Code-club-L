@@ -27,6 +27,10 @@ Route::get('/', function () {
         'premium' => DalibasPlans::where('nosaukums', 'Premium')->first(),
         'maksajumi' => $admin ? Maksajums::join('users', 'users.id', '=', 'payments.biedra_id')->orderBy('payments.datums')->get(['payments.*', 'users.vards', 'users.uzvards']) : collect(),
         'pieteikumi' => $admin ? Pieteikums::join('users', 'users.id', '=', 'event-signups.biedra_id')->orderBy('event-signups.datums')->get(['event-signups.*', 'users.vards', 'users.uzvards']) : collect(),
+        'maniPieteikumi' => Pieteikums::join('events', 'events.id', '=', 'event-signups.pasakuma_id')
+            ->where('event-signups.biedra_id', $b->id)
+            ->orderBy('events.datums')
+            ->get(['event-signups.id', 'event-signups.pasakuma_id', 'event-signups.datums as pieteikuma_datums', 'events.nosaukums', 'events.datums']),
     ]);
 });
 
@@ -53,6 +57,17 @@ Route::post('/logout', function () { session()->forget('biedra_id'); return redi
 Route::post('/pasakumi', function (Request $r) {
     if (!currentMember()) return redirect('/login');
     Pasakums::create($r->validate(['nosaukums' => 'required|max:100', 'datums' => 'required|date', 'vietu_skaits' => 'required|integer|min:0']));
+    return redirect('/');
+});
+
+Route::post('/pasakumi/{pasakums}/dzest', function (Pasakums $pasakums) {
+    $b = currentMember();
+    if (!$b) return redirect('/login');
+    if ($b->loma !== 'admins') abort(403);
+    DB::transaction(function () use ($pasakums) {
+        Pieteikums::where('pasakuma_id', $pasakums->id)->delete();
+        $pasakums->delete();
+    });
     return redirect('/');
 });
 
